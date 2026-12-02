@@ -263,6 +263,11 @@
                 font-weight: 600;
             }
 
+            /* Mobile header logo */
+            .mobile-brand { position: relative; display: inline-flex; align-items: center; margin-inline: 1rem .5rem; }
+            .app-header .header-element:has(.mobile-brand) { align-items: center; }
+            .app-header .mobile-brand img { width: 40px; height: 40px; line-height: normal; object-fit: contain; background: #fff; }
+
             /* Land section links just below the fixed header (60px on phones, ~116px on desktop). */
             [id="home"], section[id] { scroll-margin-top: 68px; }
             @media (min-width: 992px) {
@@ -309,10 +314,13 @@
         @include('layouts.components.landing.styles')
         @yield('styles')
         @include('layouts.components.landing.editorial-theme')
+        @if($isChristmasSeason ?? false)
+            @include('layouts.components.landing.christmas-theme')
+        @endif
 
 	</head>
 
-    <body class="landing-body">
+    <body class="landing-body{{ ($isChristmasSeason ?? false) ? ' xmas' : '' }}">
 
         <!-- PAGE -->
 		<div class="landing-page-wrapper">

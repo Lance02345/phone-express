@@ -1,4 +1,10 @@
 <footer class="landing-main-footer py-4">
+    @if($isChristmasSeason ?? false)
+        <div class="container xmas-footer-greeting">
+            <i class="ri-gift-2-line" aria-hidden="true"></i>
+            <span>{{ $festive['greeting'] }}</span>
+        </div>
+    @endif
     <div class="container d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
         <span class="text-white-50 fs-13">© <span id="year"></span> Digital District Kenya. All rights reserved.</span>
         <nav class="d-flex flex-wrap justify-content-center gap-3" aria-label="Footer navigation">

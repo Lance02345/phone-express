@@ -257,6 +257,8 @@ background-image:
         .landing-body .customize-image .about-photo { width: 100%; max-width: 100%; }
         .floating-whatsapp { position: fixed; z-index: 999; right: 22px; bottom: 22px; display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1rem; color: #fff; background: #0a0a0a; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; box-shadow: 0 16px 38px rgba(0,0,0,.3); font-weight: 800; text-decoration: none; }
         .floating-whatsapp:hover { color: #fff; background: #262626; transform: translateY(-2px); }
+        /* Keep the template's back-to-top button above the WhatsApp button rather than on top of it. */
+        .landing-body .scrollToTop { bottom: 88px !important; }
         .stat-card, .testimonial-card, .contact-card, .landing-missions { border: 1px solid var(--border) !important; border-radius: 18px !important; box-shadow: 0 10px 34px rgba(0,0,0,.04) !important; }
         .alert-info { color: #262626; background: #f4f4f4; border-color: #e5e5e5; border-radius: 14px; }
         .accordion-item { margin-bottom: .75rem; overflow: hidden; border: 1px solid var(--border) !important; border-radius: 14px !important; }
@@ -299,13 +301,18 @@ background-image:
 @section('content')
     <!-- Start:: Section-1 -->
     <div class="landing-banner" id="home">
+        @if($isChristmasSeason ?? false)
+            @include('layouts.components.landing.christmas-snow', ['count' => 26])
+        @endif
         <section class="section">
             <div class="container main-banner-container pb-lg-0">
                 <div class="row align-items-center g-5">
                     <div class="col-xl-7 col-lg-7">
                         <div class="py-lg-5 position-relative">
                             <div class="mb-4">
-                                @if($newArrivals->isNotEmpty())
+                                @if($isChristmasSeason ?? false)
+                                    <a href="#christmas-offers" class="hero-kicker text-decoration-none">{{ strtoupper($festive['kicker'] . ' · ' . $festive['offers'] . ' ' . $festive['status']) }}</a>
+                                @elseif($newArrivals->isNotEmpty())
                                     <a href="#new-arrivals" class="hero-kicker text-decoration-none">NEW: IPHONE 18 &amp; IPHONE DUO, AVAILABLE NOW</a>
                                 @else
                                     <span class="hero-kicker">PHONES MADE ACCESSIBLE</span>
@@ -350,6 +357,88 @@ background-image:
         </section>
     </div>
     <!-- End:: Section-1 -->
+
+    @if($isChristmasSeason ?? false)
+        @php
+            $offersLive = $festive['offers_live'];
+            // Budget chips link to the shop's existing price filters (PagesController::PRICE_RANGES).
+            $giftBudgets = [
+                ['0-20000', 'Under KES 20K', 'ri-gift-line'],
+                ['20000-50000', 'KES 20K – 50K', 'ri-headphone-line'],
+                ['50000-100000', 'KES 50K – 100K', 'ri-smartphone-line'],
+                ['100000-200000', 'KES 100K – 200K', 'ri-macbook-line'],
+                ['200000+', 'KES 200K+', 'ri-vip-crown-line'],
+            ];
+        @endphp
+        <!-- Start:: Christmas Offers Teaser -->
+        <section class="section xmas-offers" id="christmas-offers">
+            @include('layouts.components.landing.christmas-snow', ['count' => 34])
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    <div class="col-lg-6">
+                        <p class="xmas-offers__kicker mb-3">{{ $festive['section_kicker'] }}</p>
+                        @if($offersLive)
+                            <h2 class="mb-3">{{ $festive['offers'] }}, <em>now live.</em></h2>
+                            <p class="xmas-offers__copy">Festive prices on phones and accessories, for a limited time only. Browse the offers or message our team to reserve yours.</p>
+                        @else
+                            <h2 class="mb-3">{{ $festive['offers'] }}, <em>coming soon.</em></h2>
+                            <p class="xmas-offers__copy">We're {{ $festive['is_christmas'] ? 'wrapping up festive' : 'lining up new-year' }} deals on phones, accessories and Lipa PolePole plans. Be the first to know when they drop.</p>
+                        @endif
+
+                        <div class="xmas-countdown" data-xmas-countdown="{{ $festive['countdown'] }}" data-done="{{ $festive['countdown_done'] }}">
+                            <div><strong data-unit="days">--</strong><span>Days</span></div>
+                            <div><strong data-unit="hours">--</strong><span>Hours</span></div>
+                            <div><strong data-unit="minutes">--</strong><span>Mins</span></div>
+                        </div>
+                        <p class="xmas-countdown__label" data-xmas-countdown-label>{{ $festive['countdown_label'] }}</p>
+
+                        <div class="xmas-offers__actions d-flex flex-wrap gap-3 mt-4">
+                            @if($offersLive)
+                                <a href="{{ route('pricing') }}" class="btn btn-xmas">See the offers <i class="ri-arrow-right-line ms-2"></i></a>
+                                <a href="{{ $whatsappBase . urlencode("Hello Digital District Kenya, I would like to ask about your {$festive['offers']}.") }}" target="_blank" rel="noopener" class="btn btn-outline-light" data-analytics-label="Festive offers enquiry">
+                                    <i class="ri-whatsapp-line me-2"></i> Ask on WhatsApp
+                                </a>
+                            @else
+                                <a href="{{ $whatsappBase . urlencode("Hello Digital District Kenya, please notify me when your {$festive['offers']} go live.") }}" target="_blank" rel="noopener" class="btn btn-xmas" data-analytics-label="Festive offers notify me">
+                                    <i class="ri-whatsapp-line me-2"></i> Notify me on WhatsApp
+                                </a>
+                                <a href="{{ route('pricing') }}" class="btn btn-outline-light">Shop phones now</a>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="xmas-gifts" aria-hidden="true">
+                            <div class="xmas-gift xmas-gift--tall">
+                                <span class="xmas-gift__bow"><i class="ri-gift-2-fill"></i></span>
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Phone deals</strong></span>
+                            </div>
+                            <div class="xmas-gift">
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Accessories</strong></span>
+                            </div>
+                            <div class="xmas-gift">
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Lipa PolePole</strong></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="xmas-finder">
+                    <div class="xmas-finder__head">
+                        <h3>{{ $festive['gift_finder_title'] }}</h3>
+                        <p>{{ $festive['gift_finder_copy'] }}</p>
+                    </div>
+                    <div class="xmas-finder__chips">
+                        @foreach($giftBudgets as [$range, $label, $icon])
+                            <a href="{{ route('pricing', ['price_range' => $range]) }}" class="xmas-finder__chip">
+                                <i class="{{ $icon }}"></i><span>{{ $label }}</span><i class="ri-arrow-right-up-line xmas-finder__go"></i>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End:: Christmas Offers Teaser -->
+    @endif
 
     <!-- Start:: New Arrivals Section -->
     @if($newArrivals->isNotEmpty())
@@ -434,8 +523,8 @@ background-image:
         <div class="container">
             <div class="accessory-head">
                 <div class="section-intro">
-                    <p class="fs-12 fw-semibold text-success mb-2"><span class="landing-section-heading">ACCESSORIES &amp; WEARABLES</span></p>
-                    <h3 class="fw-semibold mb-3">Complete your setup.</h3>
+                    <p class="fs-12 fw-semibold text-success mb-2"><span class="landing-section-heading">{!! ($isChristmasSeason ?? false) ? 'GIFT IDEAS · ACCESSORIES &amp; WEARABLES' : 'ACCESSORIES &amp; WEARABLES' !!}</span></p>
+                    <h3 class="fw-semibold mb-3">{!! ($isChristmasSeason ?? false) ? 'Gifts they&rsquo;ll <em class="xmas-accent">actually use.</em>' : 'Complete your setup.' !!}</h3>
                     <p class="text-muted fs-15 mb-0">Genuine AirPods, Galaxy Buds, Apple Watch, Galaxy Watch, Apple Pencil and Magic Keyboard. Get them with your new device or on their own.</p>
                 </div>
                 <div class="accessory-head__links">
@@ -452,6 +541,7 @@ background-image:
                         @php($accessoryImage = filled($accessory->image_path) && is_file(public_path($accessory->image_path)))
                         <a href="{{ route('phones.show', $accessory) }}" class="accessory-card">
                             <div class="accessory-card__media">
+                                @if(($isChristmasSeason ?? false) && ! preg_match('/adapter|charger|cable/i', $accessory->product->name))<span class="xmas-gift-tag"><i class="ri-gift-line"></i> Gift idea</span>@endif
                                 @if($accessoryImage)
                                     <img src="{{ asset($accessory->image_path) }}" alt="{{ $accessory->product->name }}" loading="lazy">
                                 @else
@@ -470,7 +560,7 @@ background-image:
 
             <div class="accessory-banner">
                 <div>
-                    <strong>Buying a phone, tablet or MacBook?</strong>
+                    <strong>{{ ($isChristmasSeason ?? false) ? 'Shopping for a Christmas gift?' : 'Buying a phone, tablet or MacBook?' }}</strong>
                     <span>Ask us to add AirPods, a watch or a Pencil to your order.</span>
                 </div>
                 <a href="https://wa.me/254721920545?text={{ urlencode('Hello, I would like to add accessories to my order') }}" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Add accessories</a>
@@ -1113,10 +1203,17 @@ background-image:
     </section>
     <!-- End:: Section-11 -->
 
-    <a href="{{ $whatsappBase . urlencode('Hello Digital District Kenya, I would like help choosing a phone.') }}"
-       class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat with Digital District Kenya on WhatsApp">
-        <i class="ri-whatsapp-line fs-18"></i><span>Chat with us</span>
-    </a>
+    @if($festive)
+        <a href="{{ $whatsappBase . urlencode("Hello Digital District Kenya, I would like to ask about your {$festive['offers']}.") }}"
+           class="floating-whatsapp floating-whatsapp--festive" target="_blank" rel="noopener" aria-label="Ask Digital District Kenya about {{ $festive['occasion'] }} deals on WhatsApp" data-analytics-label="Floating festive deals">
+            <i class="ri-whatsapp-line fs-18"></i><span>Ask about {{ $festive['occasion'] }} deals</span>
+        </a>
+    @else
+        <a href="{{ $whatsappBase . urlencode('Hello Digital District Kenya, I would like help choosing a phone.') }}"
+           class="floating-whatsapp" target="_blank" rel="noopener" aria-label="Chat with Digital District Kenya on WhatsApp">
+            <i class="ri-whatsapp-line fs-18"></i><span>Chat with us</span>
+        </a>
+    @endif
 
     <!-- Deferred non-critical styles -->
     <div class="deferred-styles">
@@ -1284,6 +1381,42 @@ background-image:
 @endsection
 
 @section('scripts')
+    @if($isChristmasSeason ?? false)
+        <script>
+            // Festive countdown, in the visitor's local time: to Christmas Day, or to New Year's Day after Christmas.
+            (function () {
+                var box = document.querySelector('[data-xmas-countdown]');
+                if (!box) return;
+                var label = document.querySelector('[data-xmas-countdown-label]');
+                var units = {};
+                box.querySelectorAll('[data-unit]').forEach(function (el) { units[el.dataset.unit] = el; });
+
+                function target(now) {
+                    if (box.dataset.xmasCountdown === 'christmas') return new Date(now.getFullYear(), 11, 25);
+                    return now.getMonth() === 11 ? new Date(now.getFullYear() + 1, 0, 1) : null;
+                }
+
+                function tick() {
+                    var now = new Date();
+                    var end = target(now);
+                    var ms = end ? end - now : 0;
+                    if (ms <= 0) {
+                        box.hidden = true;
+                        if (label) label.textContent = box.dataset.done;
+                        return false;
+                    }
+                    var mins = Math.floor(ms / 60000);
+                    units.days.textContent = Math.floor(mins / 1440);
+                    units.hours.textContent = String(Math.floor(mins / 60) % 24).padStart(2, '0');
+                    units.minutes.textContent = String(mins % 60).padStart(2, '0');
+                    return true;
+                }
+
+                if (tick()) setInterval(tick, 30000);
+            })();
+        </script>
+    @endif
+
     <!-- SWIPER JS - Load only if needed -->
     @if($fullPhonesOptimized->count() > 0 || $lipaPhonesOptimized->count() > 0)
     <script src="{{ asset('build/assets/libs/swiper/swiper-bundle.min.js') }}" defer></script>

@@ -200,8 +200,11 @@ background-image:
 @section('content')
 <main class="catalogue-page">
     <header class="catalogue-hero">
+        @if($isChristmasSeason ?? false)
+            @include('layouts.components.landing.christmas-snow', ['count' => 20])
+        @endif
         <div class="container catalogue-hero__content">
-            <span class="catalogue-eyebrow">DIGITAL DISTRICT KENYA COLLECTION</span>
+            <span class="catalogue-eyebrow">{{ $festive ? strtoupper($festive['collection'] . ' · ' . $festive['offers'] . ' ' . $festive['status']) : 'DIGITAL DISTRICT KENYA COLLECTION' }}</span>
             <h1 class="catalogue-title">Find a device that <span>fits your life.</span></h1>
             <p class="catalogue-subtitle">Phones, tablets, MacBooks, watches, audio and accessories. Filter by what matters, then talk to our team when you are ready.</p>
         </div>
@@ -320,6 +323,9 @@ background-image:
                                     @if($product->lipa)<span class="media-badge media-badge--dark">Lipa Mdogo Mdogo</span>@endif
                                 </div>
                                 @if($product->isNewArrival())<span class="new-ribbon">New · Available now</span>@endif
+                                @if($festive && in_array($product->category->name, ['Watches', 'Audio', 'Accessories'], true) && ! preg_match('/adapter|charger|cable/i', $product->name))
+                                    <span class="xmas-gift-tag xmas-gift-tag--catalogue"><i class="ri-gift-line"></i> Gift idea</span>
+                                @endif
                                 @if($product->image)
                                     <img src="{{ asset($product->image) }}" alt="{{ $product->name }}" loading="lazy">
                                 @else

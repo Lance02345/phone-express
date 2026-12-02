@@ -7,14 +7,12 @@
                     <!-- Start::header-content-left -->
                     <div class="header-content-left">
 
-                        <!-- Start::header-element -->
-                        <div class="header-element">
-                            <div class="horizontal-logo">
-                                <a href="{{url('index')}}" class="header-logo">
-                                    <img src="{{asset('build/assets/images/brand-logos/toggle-logo.png')}}" alt="logo" class="toggle-logo">
-                                    <img src="{{asset('build/assets/images/brand-logos/toggle-dark.png')}}" alt="logo" class="toggle-dark">
-                                </a>
-                            </div>
+                        <!-- Start::header-element (mobile logo) -->
+                        <div class="header-element d-lg-none">
+                            <a href="{{ route('home') }}" class="header-logo mobile-brand" aria-label="Digital District Kenya home">
+                                @include('layouts.components.landing.christmas-hat')
+                                <img src="{{ asset('Images/digital-district-kenya-logo.png') }}" alt="Digital District Kenya" width="44" height="44">
+                            </a>
                         </div>
                         <!-- End::header-element -->
 

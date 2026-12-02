@@ -7,6 +7,7 @@
                 <div class="landing-logo-container">
                     <div class="horizontal-logo">
                         <a href="{{ route('home') }}" class="header-logo" aria-label="Digital District Kenya home">
+                            @include('layouts.components.landing.christmas-hat')
                             <img src="{{ asset('Images/digital-district-kenya-logo.png') }}" alt="Digital District Kenya" class="desktop-logo"
                                 style="width:72px; height:72px; object-fit:contain; background:#fff; padding:2px; border-radius:8px;">
                             <img src="{{ asset('Images/digital-district-kenya-logo.png') }}" alt="Digital District Kenya" class="desktop-white"
