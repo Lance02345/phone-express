@@ -3,7 +3,7 @@
 $whatsappBase = 'https://wa.me/254721920545?text=';
 
 // Optimize image paths
-$landingImage = asset('Images/herowq.jpeg');
+$landingImage = asset('Images/iphone18promax-burgundy.jpg');
 $aboutImage = asset('Images/phoniana.jpeg');
 $logoImage = asset('Images/digital-district-kenya-logo.png');
 
@@ -134,7 +134,7 @@ background-image:
             background: rgba(255,255,255,.08);
             box-shadow: 0 0 0 8px rgba(255,255,255,.04), 0 40px 120px rgba(255,255,255,.1);
         }
-        .hero-photo-frame img { width: 100%; height: 460px; object-fit: cover; object-position: 50% center; }
+        .hero-photo-frame img { width: 100%; height: 460px; padding: 1.75rem 1.5rem; object-fit: contain; object-position: center; background: #fff; }
         .hero-photo-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.5)); }
         .hero-price-card {
             position: absolute;
@@ -342,7 +342,7 @@ background-image:
                     <div class="col-xl-5 col-lg-5">
                         <div class="hero-visual">
                             <div class="hero-photo-frame">
-                                <img src="{{ $landingImage }}" alt="A selection of premium smartphones at Digital District Kenya" width="640" height="720" fetchpriority="high">
+                                <img src="{{ $landingImage }}" alt="iPhone 18 Pro Max in burgundy, front and back" width="779" height="930" fetchpriority="high">
                             </div>
                             <div class="hero-rating"><i class="ri-star-fill me-1"></i> Trusted locally</div>
                             <div class="hero-price-card">
