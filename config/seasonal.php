@@ -28,9 +28,10 @@ return [
         'new_year_from' => '12-26',
         'phase' => env('CHRISTMAS_PHASE'),
 
-        // When the offers go live, set CHRISTMAS_OFFERS_LIVE=true and the
-        // teaser switches from "coming soon" to linking to the catalogue.
-        'offers_live' => (bool) env('CHRISTMAS_OFFERS_LIVE', false),
+        // The offers (Samsung & Google Pixel price list, 18 Dec 2026) are live: the
+        // teaser links to the catalogue. CHRISTMAS_OFFERS_LIVE=false switches it
+        // back to "coming soon".
+        'offers_live' => (bool) env('CHRISTMAS_OFFERS_LIVE', true),
     ],
 
 ];

@@ -62,6 +62,10 @@
     .landing-body .xmas-offers h2 { color: #fff !important; }
     .landing-body .xmas-offers h2 em { color: #ff5a64; font-style: italic; }
     .xmas-offers__copy { max-width: 520px; color: rgba(255,255,255,.72); font-size: 1.05rem; line-height: 1.7; }
+    .xmas-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem 1.25rem; max-width: 520px; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+    .xmas-perks li { display: flex; align-items: center; gap: .55rem; color: #fff; font-size: .9rem; font-weight: 600; }
+    .xmas-perks i { color: #ff5a64; font-size: 1.1rem; }
+    @media (max-width: 575.98px) { .xmas-perks { grid-template-columns: 1fr; } }
 
     .xmas-countdown { display: flex; gap: 0; margin-top: 2rem; border: 1px solid rgba(255,255,255,.3); width: fit-content; }
     .xmas-countdown div { min-width: 86px; padding: .85rem 1rem; text-align: center; }

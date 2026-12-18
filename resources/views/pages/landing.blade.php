@@ -379,7 +379,13 @@ background-image:
                         <p class="xmas-offers__kicker mb-3">{{ $festive['section_kicker'] }}</p>
                         @if($offersLive)
                             <h2 class="mb-3">{{ $festive['offers'] }}, <em>now live.</em></h2>
-                            <p class="xmas-offers__copy">Festive prices on phones and accessories, for a limited time only. Browse the offers or message our team to reserve yours.</p>
+                            <p class="xmas-offers__copy">Your dream phone just got more affordable. The flagship experience, with Samsung Galaxy and Google Pixel at updated prices, while stocks last.</p>
+                            <ul class="xmas-perks" aria-label="Included with every offer phone">
+                                <li><i class="ri-shield-star-line"></i> Clean Grade A+++ 5G units</li>
+                                <li><i class="ri-file-shield-2-line"></i> 6 months warranty</li>
+                                <li><i class="ri-gift-line"></i> Free accessories</li>
+                                <li><i class="ri-flashlight-line"></i> Super-fast charger included</li>
+                            </ul>
                         @else
                             <h2 class="mb-3">{{ $festive['offers'] }}, <em>coming soon.</em></h2>
                             <p class="xmas-offers__copy">We're {{ $festive['is_christmas'] ? 'wrapping up festive' : 'lining up new-year' }} deals on phones, accessories and Lipa PolePole plans. Be the first to know when they drop.</p>
@@ -394,7 +400,8 @@ background-image:
 
                         <div class="xmas-offers__actions d-flex flex-wrap gap-3 mt-4">
                             @if($offersLive)
-                                <a href="{{ route('pricing') }}" class="btn btn-xmas">See the offers <i class="ri-arrow-right-line ms-2"></i></a>
+                                <a href="{{ route('pricing', ['brand' => 'Samsung']) }}" class="btn btn-xmas">Samsung offers <i class="ri-arrow-right-line ms-2"></i></a>
+                                <a href="{{ route('pricing', ['brand' => 'Google']) }}" class="btn btn-xmas">Google Pixel offers <i class="ri-arrow-right-line ms-2"></i></a>
                                 <a href="{{ $whatsappBase . urlencode("Hello Digital District Kenya, I would like to ask about your {$festive['offers']}.") }}" target="_blank" rel="noopener" class="btn btn-outline-light" data-analytics-label="Festive offers enquiry">
                                     <i class="ri-whatsapp-line me-2"></i> Ask on WhatsApp
                                 </a>
@@ -410,13 +417,13 @@ background-image:
                         <div class="xmas-gifts" aria-hidden="true">
                             <div class="xmas-gift xmas-gift--tall">
                                 <span class="xmas-gift__bow"><i class="ri-gift-2-fill"></i></span>
-                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Phone deals</strong></span>
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'From KES 22,000' : 'Unwrapping soon' }}</small><strong>{{ $offersLive ? 'Samsung Galaxy' : 'Phone deals' }}</strong></span>
                             </div>
                             <div class="xmas-gift">
-                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Accessories</strong></span>
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'From KES 70,000' : 'Unwrapping soon' }}</small><strong>{{ $offersLive ? 'Google Pixel' : 'Accessories' }}</strong></span>
                             </div>
                             <div class="xmas-gift">
-                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'Unwrapped' : 'Unwrapping soon' }}</small><strong>Lipa PolePole</strong></span>
+                                <span class="xmas-gift__tag"><small>{{ $offersLive ? 'With every phone' : 'Unwrapping soon' }}</small><strong>{{ $offersLive ? 'Free accessories' : 'Lipa PolePole' }}</strong></span>
                             </div>
                         </div>
                     </div>
