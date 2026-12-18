@@ -35,9 +35,12 @@ return new class extends Migration
             $table->index(['status', 'observed_at']);
         });
 
-        DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_tracking_mode_check CHECK (tracking_mode IN ('unknown', 'coarse', 'exact'))");
-        DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_status_check CHECK (status IN ('unknown', 'available', 'limited', 'out_of_stock'))");
-        DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_exact_quantities_check CHECK (tracking_mode <> 'exact' OR (quantity_on_hand IS NOT NULL AND quantity_reserved IS NOT NULL AND quantity_reserved <= quantity_on_hand))");
+        // SQLite cannot add constraints to an existing table; they are only enforced on MySQL.
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_tracking_mode_check CHECK (tracking_mode IN ('unknown', 'coarse', 'exact'))");
+            DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_status_check CHECK (status IN ('unknown', 'available', 'limited', 'out_of_stock'))");
+            DB::statement("ALTER TABLE inventory_levels ADD CONSTRAINT inventory_levels_exact_quantities_check CHECK (tracking_mode <> 'exact' OR (quantity_on_hand IS NOT NULL AND quantity_reserved IS NOT NULL AND quantity_reserved <= quantity_on_hand))");
+        }
     }
 
     public function down(): void

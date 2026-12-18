@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Services\Catalogue\PaymentPlanCalculator;
 use App\Services\Inventory\AvailabilityService;
+use App\Support\ChristmasOffers;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -83,6 +84,7 @@ class PagesController extends Controller
             'category' => $category,
             'price_range' => $request->string('price_range')->toString(),
             'storage' => $request->string('storage')->toString(),
+            'offers' => $request->boolean('offers') && ChristmasOffers::live(),
             'sort' => $sort,
             'payment_method' => $paymentMethod,
             'result_count' => $products->total(),
@@ -148,7 +150,7 @@ class PagesController extends Controller
                 'last_page' => $phones->lastPage(),
                 'total' => $phones->total(),
             ],
-            'filters' => $request->only(['search', 'brand', 'category', 'price_range', 'storage', 'sort']),
+            'filters' => $request->only(['search', 'brand', 'category', 'price_range', 'storage', 'offers', 'sort']),
         ]);
     }
 
@@ -201,6 +203,10 @@ class PagesController extends Controller
             $query->where('storage_gb', $storage);
         }
 
+        if ($request->boolean('offers') && ! in_array('offers', $ignore, true)) {
+            ChristmasOffers::scope($query);
+        }
+
         if ($lipaOnly) {
             $query->where('payment_plan_eligible', true)->whereNotNull('price_minor');
         }
@@ -246,15 +252,25 @@ class PagesController extends Controller
     }
 
     /**
-     * New arrivals first, then shuffled once a day, so paging through "Featured" never repeats or skips a product.
+     * Christmas price drops first (while the offers are live), then new arrivals, then the other Christmas offers,
+     * then shuffled once a day, so paging through "Featured" never repeats or skips a product.
      */
     private function sortFeatured(Builder $query): Builder
     {
         $newArrivals = config('catalogue.new_arrivals', []);
+        $hasOffer = fn (array $phoneIds) => 'exists (select 1 from product_variants offer_variants where offer_variants.product_id = products.id and offer_variants.is_active = 1 and offer_variants.legacy_phone_id in ('.implode(',', array_fill(0, count($phoneIds), '?')).'))';
+
+        if ($drops = ChristmasOffers::dropPhoneIds()) {
+            $query->orderByRaw('case when '.$hasOffer($drops).' then 0 else 1 end', $drops);
+        }
 
         if ($newArrivals !== []) {
             $placeholders = implode(',', array_fill(0, count($newArrivals), '?'));
             $query->orderByRaw("case when products.name in ({$placeholders}) then 0 else 1 end", $newArrivals);
+        }
+
+        if ($offers = ChristmasOffers::phoneIds()) {
+            $query->orderByRaw('case when '.$hasOffer($offers).' then 0 else 1 end', $offers);
         }
 
         return $query->orderByRaw("md5(concat(products.id, '".now()->toDateString()."'))");
@@ -270,6 +286,9 @@ class PagesController extends Controller
             ->map(fn (ProductVariant $variant) => $variant->image_path)
             ->first(fn (?string $path) => filled($path) && is_file(public_path($path)));
         $product->from_price = $lead?->price ?: null;
+        $product->offer_was = ChristmasOffers::was($lead);
+        $product->offer_saving = $variants->map(fn (ProductVariant $variant) => ChristmasOffers::saving($variant))->max() ?? 0;
+        $product->is_offer = $variants->contains(fn (ProductVariant $variant) => ChristmasOffers::isOffer($variant));
         $product->has_price_spread = $variants->pluck('price_minor')->filter()->unique()->count() > 1;
         $product->option_labels = $variants
             ->flatMap(fn (ProductVariant $variant) => [

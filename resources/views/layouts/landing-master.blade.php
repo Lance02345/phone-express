@@ -320,7 +320,12 @@
 
 	</head>
 
-    <body class="landing-body{{ ($isChristmasSeason ?? false) ? ' xmas' : '' }}">
+    @php $christmasOffersLive = \App\Support\ChristmasOffers::live(); @endphp
+    <body class="landing-body{{ ($isChristmasSeason ?? false) ? ' xmas' : '' }}{{ $christmasOffersLive ? ' has-offer-bar' : '' }}">
+
+        @if($christmasOffersLive)
+            @include('layouts.components.landing.christmas-offer-bar')
+        @endif
 
         <!-- PAGE -->
 		<div class="landing-page-wrapper">

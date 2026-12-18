@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use App\Services\Catalogue\PaymentPlanCalculator;
+use App\Support\ChristmasOffers;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
@@ -65,7 +66,10 @@ class DashboardsController extends Controller
 
         $newArrivals = $this->newArrivals();
 
-        return view('pages.landing', compact('fullPhones', 'lipaPhones', 'categories', 'statistics', 'accessories', 'newArrivals'));
+        return view('pages.landing', compact('fullPhones', 'lipaPhones', 'categories', 'statistics', 'accessories', 'newArrivals') + [
+            'priceDrops' => ChristmasOffers::priceDrops(8),
+            'biggestSaving' => ChristmasOffers::biggestSaving(),
+        ]);
     }
 
     /**

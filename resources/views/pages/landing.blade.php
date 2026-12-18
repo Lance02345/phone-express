@@ -1,6 +1,8 @@
 @php
 // Pre-calculate values for better performance
 $whatsappBase = 'https://wa.me/254721920545?text=';
+$priceDrops = $priceDrops ?? collect();
+$biggestSaving = $biggestSaving ?? 0;
 
 // Optimize image paths
 $landingImage = asset('Images/iphone18promax-burgundy.jpg');
@@ -183,6 +185,46 @@ background-image:
         .new-arrivals__kicker { color: #0a0a0a; font-size: .72rem; font-weight: 800; letter-spacing: .3em; text-transform: uppercase; }
         .new-arrivals__copy { max-width: 620px; margin: 0 auto; color: #444; font-size: 1.05rem; }
         .new-arrivals__grid { margin-top: 2.5rem; }
+        /* Christmas price drops */
+        .btn-offer { color: #fff !important; background: #c8102e !important; border: 1px solid #c8102e !important; }
+        .btn-offer:hover { color: #fff !important; background: #a00d25 !important; border-color: #a00d25 !important; }
+        .hero-save { color: #c8102e; white-space: nowrap; }
+        a.hero-price-card--offer { color: var(--ink); border: 2px solid #c8102e !important; }
+        .hero-price-card--offer small { color: #c8102e !important; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .62rem; }
+        .hero-price-card--offer strong { margin: .2rem 0 .35rem; font-size: .92rem !important; line-height: 1.25; }
+        .hero-price-card__was { margin-right: .4rem; color: #8a8a8a; font-size: .82rem; font-weight: 700; text-decoration: line-through; text-decoration-color: #c8102e; text-decoration-thickness: 2px; }
+        .hero-price-card__was { display: block; }
+        .hero-price-card__now { display: block; color: #c8102e; font-size: 1.35rem; font-weight: 800; line-height: 1.1; }
+        .price-drops { background: #fff5f6 !important; border-top: 4px solid #c8102e; border-bottom: 4px solid #c8102e; }
+        .price-drops__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.25rem; margin-bottom: 2rem; text-align: left; }
+        .price-drops__kicker { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: .6rem; color: #c8102e; font-size: .74rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; }
+        .landing-body .price-drops h2 { margin: 0; color: #0a0a0a !important; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; }
+        .landing-body .price-drops h2 em { color: #c8102e; font-style: italic; }
+        .drop-card { position: relative; display: flex; height: 100%; flex-direction: column; color: #0a0a0a; text-align: left; text-decoration: none; background: #fff; border: 1px solid #0a0a0a; transition: transform .25s ease, box-shadow .25s ease; }
+        .drop-card:hover { color: #0a0a0a; transform: translate(-4px, -4px); box-shadow: 6px 6px 0 #c8102e; }
+        .drop-card__flag { position: absolute; z-index: 2; top: .75rem; right: .75rem; padding: .45rem .65rem; color: #fff; background: #c8102e; font-size: .66rem; font-weight: 800; line-height: 1.1; letter-spacing: .06em; text-align: center; text-transform: uppercase; transform: rotate(4deg); box-shadow: 0 8px 18px rgba(200,16,46,.35); }
+        .drop-card__flag strong { display: block; color: #ffd166; font-size: 1rem; letter-spacing: 0; }
+        .drop-card__media { display: grid; aspect-ratio: 1 / 1; place-items: center; padding: 1.25rem; background: #f4f4f4; }
+        .drop-card__media img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+        .drop-card__body { display: flex; flex: 1; flex-direction: column; padding: 1rem 1.1rem 1.15rem; }
+        .drop-card__brand { color: #737373; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .landing-body .drop-card__name { margin: .3rem 0 .6rem; color: #0a0a0a !important; font-family: 'Manrope', sans-serif !important; font-size: 1rem !important; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; }
+        .drop-card__was { margin-top: auto; color: #8a8a8a; font-size: .9rem; font-weight: 700; text-decoration: line-through; text-decoration-color: #c8102e; text-decoration-thickness: 2px; }
+        .drop-card__now { color: #c8102e; font-family: 'Manrope', sans-serif; font-size: 1.45rem; font-weight: 800; letter-spacing: -.02em; }
+        .drop-card__perk { margin-top: .5rem; color: #404040; font-size: .72rem; font-weight: 700; }
+        .drop-card__perk i { color: #c8102e; }
+        .price-drops__perks { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; margin: 2rem 0 0; padding: 0; list-style: none; font-size: .9rem; font-weight: 700; }
+        .price-drops__perks i { margin-right: .4rem; color: #c8102e; }
+        @media (max-width: 575.98px) {
+            .drop-card__flag { top: .45rem; right: .45rem; padding: .3rem .45rem; font-size: .56rem; }
+            .drop-card__flag strong { font-size: .8rem; }
+            .drop-card__body { padding: .75rem .7rem .85rem; }
+            .landing-body .drop-card__name { font-size: .84rem !important; }
+            .drop-card__now { font-size: 1.15rem; }
+            .drop-card__perk { display: none; }
+            .price-drops__head .btn { width: 100%; justify-content: center; }
+        }
+
         .new-card { display: flex; height: 100%; flex-direction: column; color: #0a0a0a; text-align: left; text-decoration: none; background: #fff; border: 1px solid #0a0a0a; transition: transform .25s ease, box-shadow .25s ease; }
         .new-card:hover { color: #0a0a0a; transform: translate(-4px, -4px); box-shadow: 6px 6px 0 #0a0a0a; }
         .new-card__media { display: grid; aspect-ratio: 1 / 1; place-items: center; padding: 1.25rem; background: #f4f4f4; }
@@ -318,16 +360,31 @@ background-image:
                                     <span class="hero-kicker">PHONES MADE ACCESSIBLE</span>
                                 @endif
                             </div>
-                            <h1 class="landing-banner-heading mb-4">
-                                Your next phone, <span class="hero-highlight">made affordable.</span>
-                            </h1>
-                            <p class="hero-copy mb-4">
-                                Shop genuine smartphones at competitive prices, explore flexible payment options, and confirm delivery with our team.
-                            </p>
+                            @if($priceDrops->isNotEmpty())
+                                <h1 class="landing-banner-heading mb-4">
+                                    Christmas prices, <span class="hero-highlight">slashed.</span>
+                                </h1>
+                                <p class="hero-copy mb-4">
+                                    Samsung Galaxy and Google Pixel flagships, up to <strong class="hero-save">KES {{ number_format($biggestSaving) }} off</strong>. Clean Grade A+++ 5G units with 6 months warranty, free accessories and a super-fast charger.
+                                </p>
+                            @else
+                                <h1 class="landing-banner-heading mb-4">
+                                    Your next phone, <span class="hero-highlight">made affordable.</span>
+                                </h1>
+                                <p class="hero-copy mb-4">
+                                    Shop genuine smartphones at competitive prices, explore flexible payment options, and confirm delivery with our team.
+                                </p>
+                            @endif
                             <div class="hero-actions d-flex flex-wrap gap-3">
-                                <a href="{{ route('pricing') }}" class="btn btn-primary">
-                                    Explore phones <i class="ri-arrow-right-line ms-2"></i>
-                                </a>
+                                @if($priceDrops->isNotEmpty())
+                                    <a href="{{ route('pricing', ['offers' => 1]) }}" class="btn btn-offer">
+                                        Shop Christmas offers <i class="ri-arrow-right-line ms-2"></i>
+                                    </a>
+                                @else
+                                    <a href="{{ route('pricing') }}" class="btn btn-primary">
+                                        Explore phones <i class="ri-arrow-right-line ms-2"></i>
+                                    </a>
+                                @endif
                                 <a href="{{ $whatsappBase . urlencode('Hello Digital District Kenya, I would like help choosing a phone.') }}" target="_blank" rel="noopener" class="btn btn-outline-light">
                                     <i class="ri-whatsapp-line me-2"></i> Talk to us
                                 </a>
@@ -342,14 +399,27 @@ background-image:
                     <div class="col-xl-5 col-lg-5">
                         <div class="hero-visual">
                             <div class="hero-photo-frame">
+                                @if(($heroDrop = $priceDrops->first()) && filled($heroDrop->image_path) && is_file(public_path($heroDrop->image_path)))
+                                    <img src="{{ asset($heroDrop->image_path) }}" alt="{{ $heroDrop->label }}, on Christmas offer" width="779" height="930" fetchpriority="high">
+                                @else
                                 <img src="{{ $landingImage }}" alt="iPhone 18 Pro Max in burgundy, front and back" width="779" height="930" fetchpriority="high">
+                                @endif
                             </div>
                             <div class="hero-rating"><i class="ri-star-fill me-1"></i> Trusted locally</div>
-                            <div class="hero-price-card">
-                                <small>Need help choosing?</small>
-                                <strong>Tell us your budget</strong>
-                                <span class="text-success fs-12">We’ll find your best match</span>
-                            </div>
+                            @if($topDrop = $priceDrops->first())
+                                <a href="{{ route('phones.show', $topDrop) }}" class="hero-price-card hero-price-card--offer text-decoration-none">
+                                    <small>Christmas price drop</small>
+                                    <strong>{{ $topDrop->label }}</strong>
+                                    <span class="hero-price-card__was">KES {{ number_format(\App\Support\ChristmasOffers::was($topDrop)) }}</span>
+                                    <span class="hero-price-card__now">KES {{ number_format($topDrop->price) }}</span>
+                                </a>
+                            @else
+                                <div class="hero-price-card">
+                                    <small>Need help choosing?</small>
+                                    <strong>Tell us your budget</strong>
+                                    <span class="text-success fs-12">We’ll find your best match</span>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -357,6 +427,51 @@ background-image:
         </section>
     </div>
     <!-- End:: Section-1 -->
+
+    @if($priceDrops->isNotEmpty())
+        <!-- Start:: Christmas Price Drops -->
+        <section class="section price-drops" id="price-drops">
+            <div class="container">
+                <div class="price-drops__head">
+                    <div>
+                        <p class="price-drops__kicker"><i class="ri-gift-2-fill"></i> Christmas price drops</p>
+                        <h2>Prices slashed, <em>while stocks last.</em></h2>
+                    </div>
+                    <a href="{{ route('pricing', ['offers' => 1]) }}" class="btn btn-offer">See all Christmas offers <i class="ri-arrow-right-line ms-2"></i></a>
+                </div>
+                <div class="row g-3">
+                    @foreach($priceDrops as $drop)
+                        @php $dropWas = \App\Support\ChristmasOffers::was($drop); @endphp
+                        <div class="col-xl-3 col-lg-4 col-6">
+                            <a href="{{ route('phones.show', $drop) }}" class="drop-card">
+                                <span class="drop-card__flag">Save<strong>KES {{ number_format($dropWas - $drop->price) }}</strong></span>
+                                <div class="drop-card__media">
+                                    @if(filled($drop->image_path) && is_file(public_path($drop->image_path)))
+                                        <img src="{{ asset($drop->image_path) }}" alt="{{ $drop->label }}" loading="lazy">
+                                    @else
+                                        <i class="ri-smartphone-line fs-1 text-muted"></i>
+                                    @endif
+                                </div>
+                                <div class="drop-card__body">
+                                    <span class="drop-card__brand">{{ $drop->product->brand->name }}</span>
+                                    <p class="drop-card__name">{{ $drop->label }}</p>
+                                    <span class="drop-card__was">KES {{ number_format($dropWas) }}</span>
+                                    <span class="drop-card__now">KES {{ number_format($drop->price) }}</span>
+                                    <span class="drop-card__perk"><i class="ri-gift-line"></i> Free accessories + fast charger</span>
+                                </div>
+                            </a>
+                        </div>
+                    @endforeach
+                </div>
+                <ul class="price-drops__perks">
+                    @foreach(\App\Support\ChristmasOffers::perks() as [$icon, $perk])
+                        <li><i class="{{ $icon }}"></i>{{ $perk }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        </section>
+        <!-- End:: Christmas Price Drops -->
+    @endif
 
     @if($isChristmasSeason ?? false)
         @php
@@ -400,8 +515,9 @@ background-image:
 
                         <div class="xmas-offers__actions d-flex flex-wrap gap-3 mt-4">
                             @if($offersLive)
-                                <a href="{{ route('pricing', ['brand' => 'Samsung']) }}" class="btn btn-xmas">Samsung offers <i class="ri-arrow-right-line ms-2"></i></a>
-                                <a href="{{ route('pricing', ['brand' => 'Google']) }}" class="btn btn-xmas">Google Pixel offers <i class="ri-arrow-right-line ms-2"></i></a>
+                                <a href="{{ route('pricing', ['offers' => 1]) }}" class="btn btn-xmas">All Christmas offers <i class="ri-arrow-right-line ms-2"></i></a>
+                                <a href="{{ route('pricing', ['offers' => 1, 'brand' => 'Samsung']) }}" class="btn btn-outline-light">Samsung</a>
+                                <a href="{{ route('pricing', ['offers' => 1, 'brand' => 'Google']) }}" class="btn btn-outline-light">Google Pixel</a>
                                 <a href="{{ $whatsappBase . urlencode("Hello Digital District Kenya, I would like to ask about your {$festive['offers']}.") }}" target="_blank" rel="noopener" class="btn btn-outline-light" data-analytics-label="Festive offers enquiry">
                                     <i class="ri-whatsapp-line me-2"></i> Ask on WhatsApp
                                 </a>

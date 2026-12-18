@@ -70,8 +70,11 @@ return new class extends Migration
             $table->index(['storage_gb', 'ram_gb']);
         });
 
-        DB::statement('ALTER TABLE product_variants ADD CONSTRAINT product_variants_price_or_quote_check CHECK (price_minor IS NOT NULL OR quote_required = true)');
-        DB::statement('ALTER TABLE product_variants ADD CONSTRAINT product_variants_price_non_negative_check CHECK (price_minor IS NULL OR price_minor >= 0)');
+        // SQLite cannot add constraints to an existing table; they are only enforced on MySQL.
+        if (DB::getDriverName() !== 'sqlite') {
+            DB::statement('ALTER TABLE product_variants ADD CONSTRAINT product_variants_price_or_quote_check CHECK (price_minor IS NOT NULL OR quote_required = true)');
+            DB::statement('ALTER TABLE product_variants ADD CONSTRAINT product_variants_price_non_negative_check CHECK (price_minor IS NULL OR price_minor >= 0)');
+        }
 
         Schema::create('product_media', function (Blueprint $table) {
             $table->id();

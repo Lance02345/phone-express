@@ -77,8 +77,8 @@ class SamsungSeeder extends Seeder
             ["name" => "Samsung Galaxy Note 10+ 5G 256GB", "price" => 33000, "image_path" => "Images/samsung/samsungnote10plus.jpg"],
             ["name" => "Samsung Galaxy Note 20 5G 128GB", "price" => 28000, "image_path" => "Images/samsung/samsungnote20.jpg"],
             ["name" => "Samsung Galaxy Note 20 5G 256GB", "price" => 32000, "image_path" => "Images/samsung/samsungnote20.jpg"],
-            ["name" => "Samsung Galaxy Note 20 Ultra 5G 128GB", "price" => 40000, "image_path" => "Images/samsung/samsungnote20ultra.jpg"],
-            ["name" => "Samsung Galaxy Note 20 Ultra 5G 256GB", "price" => 45000, "image_path" => "Images/samsung/samsungnote20ultra.jpg"],
+            ["name" => "Samsung Galaxy Note 20 Ultra 5G 128GB", "price" => 39000, "image_path" => "Images/samsung/samsungnote20ultra.jpg"], // FLAG: Christmas list says 40,000, higher than 39,000. Kept 39,000 until confirmed.
+            ["name" => "Samsung Galaxy Note 20 Ultra 5G 256GB", "price" => 43000, "image_path" => "Images/samsung/samsungnote20ultra.jpg"], // FLAG: Christmas list says 45,000, higher than 43,000. Kept 43,000 until confirmed.
 
             // S20 SERIES
             ["name" => "Samsung Galaxy S20 5G 128GB", "price" => 23000, "image_path" => "Images/samsung/samsungs20.jpg"],
@@ -89,10 +89,10 @@ class SamsungSeeder extends Seeder
             // S21 SERIES
             ["name" => "Samsung Galaxy S21 5G 128GB", "price" => 26500, "image_path" => "Images/samsung/samsungs21.jpg"],
             ["name" => "Samsung Galaxy S21 5G 256GB", "price" => 28500, "image_path" => "Images/samsung/samsungs21.jpg"],
-            ["name" => "Samsung Galaxy S21+ 5G 128GB", "price" => 28500, "image_path" => "Images/samsung/samsungs21plus.jpg"],
+            ["name" => "Samsung Galaxy S21+ 5G 128GB", "price" => 28000, "image_path" => "Images/samsung/samsungs21plus.jpg"], // FLAG: Christmas list says 28,500, higher than 28,000. Kept 28,000 until confirmed.
             ["name" => "Samsung Galaxy S21+ 5G 256GB", "price" => 32000, "image_path" => "Images/samsung/samsungs21plus.jpg"],
-            ["name" => "Samsung Galaxy S21FE 5G 128GB", "price" => 27000, "image_path" => "Images/samsung/samsungs21fe.jpg"],
-            ["name" => "Samsung Galaxy S21FE 5G 256GB", "price" => 28500, "image_path" => "Images/samsung/samsungs21fe.jpg"],
+            ["name" => "Samsung Galaxy S21FE 5G 128GB", "price" => 25000, "image_path" => "Images/samsung/samsungs21fe.jpg"], // FLAG: Christmas list says 27,000, higher than 25,000. Kept 25,000 until confirmed.
+            ["name" => "Samsung Galaxy S21FE 5G 256GB", "price" => 27000, "image_path" => "Images/samsung/samsungs21fe.jpg"], // FLAG: Christmas list says 28,500, higher than 27,000. Kept 27,000 until confirmed.
             ["name" => "Samsung Galaxy S21 Ultra 5G 128GB", "price" => 40000, "image_path" => "Images/samsung/samsungs21ultra.jpg"],
             ["name" => "Samsung Galaxy S21 Ultra 5G 256GB", "price" => 43000, "image_path" => "Images/samsung/samsungs21ultra.jpg"],
 
@@ -130,8 +130,8 @@ class SamsungSeeder extends Seeder
             ["name" => "Samsung Galaxy S25 5G 128GB", "price" => 60000, "image_path" => "Images/samsung/samsungs25.jpg"],
             ["name" => "Samsung Galaxy S25 5G 256GB", "price" => 65000, "image_path" => "Images/samsung/samsungs25.jpg"],
             ["name" => "Samsung Galaxy S25 5G 512GB", "price" => 70000, "image_path" => "Images/samsung/samsungs25.jpg"],
-            ["name" => "Samsung Galaxy S25+ 5G 256GB", "price" => 74000, "image_path" => "Images/samsung/samsungs25plus.jpg"],
-            ["name" => "Samsung Galaxy S25+ 5G 512GB", "price" => 79000, "image_path" => "Images/samsung/samsungs25plus.jpg"],
+            ["name" => "Samsung Galaxy S25+ 5G 256GB", "price" => 70000, "image_path" => "Images/samsung/samsungs25plus.jpg"], // FLAG: Christmas list says 74,000, higher than 70,000. Kept 70,000 until confirmed.
+            ["name" => "Samsung Galaxy S25+ 5G 512GB", "price" => 75000, "image_path" => "Images/samsung/samsungs25plus.jpg"], // FLAG: Christmas list says 79,000, higher than 75,000. Kept 75,000 until confirmed.
             ["name" => "Samsung Galaxy S25 Ultra 5G 256GB", "price" => 92000, "image_path" => "Images/samsung/samsungs25ultra.jpg"],
             ["name" => "Samsung Galaxy S25 Ultra 5G 512GB", "price" => 100000, "image_path" => "Images/samsung/samsungs25ultra.jpg"],
 

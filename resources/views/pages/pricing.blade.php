@@ -24,7 +24,10 @@
         'brand' => $filters['brand'] ?? null,
         'price_range' => $priceRanges[$filters['price_range'] ?? ''] ?? null,
         'storage' => $storageOptions[$filters['storage'] ?? ''] ?? null,
+        'offers' => ($filters['offers'] ?? false) ? 'Christmas offers' : null,
     ])->filter();
+    $offersLive = \App\Support\ChristmasOffers::live();
+    $biggestSaving = $offersLive ? \App\Support\ChristmasOffers::biggestSaving() : 0;
     $hasActiveFilters = $activeFilters->isNotEmpty();
     $allCount = $categoryCounts->sum();
 @endphp
@@ -154,6 +157,26 @@ background-image:
     .product-whatsapp { display: grid; width: 42px; place-items: center; border: 1px solid #e5e5e5; border-radius: 10px; color: #0a0a0a; font-size: 1.15rem; }
     .product-whatsapp:hover { border-color: #0a0a0a; background: #0a0a0a; color: #fff; }
 
+    /* Christmas offers: slashed prices, badges and the hero call-out */
+    .offer-hero-title span { color: #ff5a64 !important; }
+    .offer-hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+    .offer-hero-cta .btn { padding: .85rem 1.3rem; border-radius: 0; font-weight: 800; letter-spacing: .02em; }
+    .btn-offer { color: #fff !important; background: #c8102e !important; border: 1px solid #c8102e !important; }
+    .btn-offer:hover { color: #fff !important; background: #a00d25 !important; border-color: #a00d25 !important; }
+    .offer-hero-perks { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; color: #0a0a0a; font-size: .85rem; font-weight: 700; }
+    .offer-hero-perks i { margin-right: .35rem; color: #ff5a64; }
+    .filter-chip.filter-chip--offer { border-color: #c8102e !important; color: #c8102e !important; background: #fff !important; }
+    .filter-chip.filter-chip--offer:hover { background: #fff1f2 !important; }
+    .filter-chip.filter-chip--offer.active { background: #c8102e !important; color: #fff !important; box-shadow: 0 8px 20px rgba(200,16,46,.3); }
+    .catalogue-card--offer { border-color: #f5b5bd; }
+    .catalogue-card--offer:hover { border-color: #c8102e; box-shadow: 0 22px 48px rgba(200,16,46,.16); }
+    .offer-badge { position: absolute; z-index: 3; bottom: .65rem; left: .65rem; display: inline-flex; align-items: center; gap: .3rem; padding: .35rem .6rem; border-radius: 999px; color: #fff; background: #c8102e; font-size: .66rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(200,16,46,.35); }
+    .offer-save-flag { position: absolute; z-index: 3; top: .65rem; right: .65rem; padding: .45rem .6rem; border-radius: 10px; color: #fff; background: #0a0a0a; font-size: .7rem; font-weight: 800; line-height: 1.1; text-align: center; transform: rotate(4deg); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+    .offer-save-flag strong { display: block; color: #ffd166; font-size: .95rem; }
+    .product-price--offer { color: #c8102e; }
+    .product-was { display: block; color: #8a8a8a; font-size: .82rem; font-weight: 700; text-decoration: line-through; text-decoration-color: #c8102e; text-decoration-thickness: 2px; }
+    .product-saving { display: inline-block; margin-top: .3rem; padding: .15rem .45rem; border-radius: 6px; color: #c8102e; background: #fff1f2; font-size: .7rem; font-weight: 800; }
+
     .pagination { gap: .3rem; }
     .page-link { min-width: 40px; border-color: #e5e5e5; border-radius: 9px !important; color: #404040; text-align: center; }
     .page-item.active .page-link { border-color: #0a0a0a; background: #0a0a0a; }
@@ -185,6 +208,9 @@ background-image:
         .product-media img { padding: .6rem; }
         .media-badges { top: .4rem; left: .4rem; right: .4rem; }
         .media-badge { padding: .25rem .42rem; font-size: .58rem; }
+        .offer-badge { bottom: .4rem; left: .4rem; padding: .25rem .45rem; font-size: .56rem; }
+        .offer-save-flag { top: auto; bottom: .4rem; right: .4rem; padding: .3rem .4rem; font-size: .58rem; }
+        .offer-save-flag strong { font-size: .76rem; }
         .product-content { padding: .7rem .25rem .2rem; }
         .product-name { font-size: .84rem; }
         .option-pills { display: none; }
@@ -205,8 +231,24 @@ background-image:
         @endif
         <div class="container catalogue-hero__content">
             <span class="catalogue-eyebrow">{{ $festive ? strtoupper($festive['collection'] . ' · ' . $festive['offers'] . ' ' . $festive['status']) : 'DIGITAL DISTRICT KENYA COLLECTION' }}</span>
-            <h1 class="catalogue-title">Find a device that <span>fits your life.</span></h1>
-            <p class="catalogue-subtitle">Phones, tablets, MacBooks, watches, audio and accessories. Filter by what matters, then talk to our team when you are ready.</p>
+            @if($offersLive)
+                <h1 class="catalogue-title offer-hero-title">Christmas prices, <span>slashed.</span></h1>
+                <p class="catalogue-subtitle">Samsung Galaxy and Google Pixel flagships at their lowest prices this season{{ $biggestSaving ? ', up to KES ' . number_format($biggestSaving) . ' off' : '' }}. Limited stock, so message us to reserve yours.</p>
+                <ul class="offer-hero-perks">
+                    @foreach(\App\Support\ChristmasOffers::perks() as [$icon, $perk])
+                        <li><i class="{{ $icon }}"></i>{{ $perk }}</li>
+                    @endforeach
+                </ul>
+                <div class="offer-hero-cta">
+                    @unless($filters['offers'] ?? false)
+                        <a href="{{ route('pricing', ['offers' => 1]) }}" class="btn btn-offer">Shop all Christmas offers <i class="ri-arrow-right-line ms-2"></i></a>
+                    @endunless
+                    <a href="{{ 'https://wa.me/254721920545?text=' . urlencode('Hello Digital District Kenya, I would like to reserve one of your Christmas offers.') }}" target="_blank" rel="noopener" class="btn btn-outline-light" data-analytics-label="Shop festive offers reserve"><i class="ri-whatsapp-line me-2"></i>Reserve on WhatsApp</a>
+                </div>
+            @else
+                <h1 class="catalogue-title">Find a device that <span>fits your life.</span></h1>
+                <p class="catalogue-subtitle">Phones, tablets, MacBooks, watches, audio and accessories. Filter by what matters, then talk to our team when you are ready.</p>
+            @endif
         </div>
     </header>
 
@@ -215,6 +257,7 @@ background-image:
             <input type="hidden" name="payment_method" id="paymentMethodInput" value="{{ $filters['payment_method'] ?? 'full' }}">
             <input type="hidden" name="brand" id="brandInput" value="{{ $filters['brand'] ?? '' }}">
             <input type="hidden" name="category" id="categoryInput" value="{{ $filters['category'] ?? '' }}">
+            @if($filters['offers'] ?? false)<input type="hidden" name="offers" value="1">@endif
 
             <div class="row g-2">
                 <div class="col-sm">
@@ -242,6 +285,11 @@ background-image:
 
             <p class="filter-label">Brand</p>
             <div class="scroll-row" role="group" aria-label="Brand">
+                @if($offersLive)
+                    <a href="{{ route('pricing', ($filters['offers'] ?? false) ? request()->except(['offers', 'page']) : array_merge(request()->except('page'), ['offers' => 1])) }}" class="filter-chip filter-chip--offer {{ ($filters['offers'] ?? false) ? 'active' : '' }}">
+                        <i class="ri-gift-2-fill"></i> Christmas offers
+                    </a>
+                @endif
                 @foreach($brandCounts as $brand => $count)
                     <button type="button" class="filter-chip {{ ($filters['brand'] ?? '') === $brand ? 'active' : '' }}" data-value="{{ $brand }}" onclick="toggleFilter('brand', this.dataset.value)">
                         @if($brand === 'Apple')<i class="ri-apple-fill"></i>@endif
@@ -316,13 +364,19 @@ background-image:
                         $whatsappUrl = 'https://wa.me/254721920545?text=' . urlencode("Hello, I am interested in {$product->name}");
                     @endphp
                     <div class="col-xl-3 col-lg-4 col-6">
-                        <article class="catalogue-card">
+                        <article class="catalogue-card {{ $product->is_offer ? 'catalogue-card--offer' : '' }}">
                             <div class="product-media">
                                 <div class="media-badges">
                                     @if($optionCount > 1)<span class="media-badge">{{ $optionCount }} options</span>@endif
                                     @if($product->lipa)<span class="media-badge media-badge--dark">Lipa Mdogo Mdogo</span>@endif
                                 </div>
                                 @if($product->isNewArrival())<span class="new-ribbon">New · Available now</span>@endif
+                                @if($product->is_offer)
+                                    <span class="offer-badge"><i class="ri-gift-2-fill"></i> Christmas offer</span>
+                                    @if($product->offer_saving > 0)
+                                        <span class="offer-save-flag">{{ $product->offer_was ? 'Save' : 'Save up to' }}<strong>KES {{ number_format($product->offer_saving) }}</strong></span>
+                                    @endif
+                                @endif
                                 @if($festive && in_array($product->category->name, ['Watches', 'Audio', 'Accessories'], true) && ! preg_match('/adapter|charger|cable/i', $product->name))
                                     <span class="xmas-gift-tag xmas-gift-tag--catalogue"><i class="ri-gift-line"></i> Gift idea</span>
                                 @endif
@@ -345,8 +399,13 @@ background-image:
                                     @if($product->lipa)
                                         <p class="product-price">KES {{ number_format($product->lipa['upfront']) }} <small>upfront</small></p>
                                         <span class="payment-detail">Then KES {{ number_format($product->lipa['weekly']) }} weekly for {{ $product->lipa['weeks'] }} weeks</span>
+                                    @elseif($product->from_price && $product->offer_was)
+                                        <span class="product-was">KES {{ number_format($product->offer_was) }}</span>
+                                        <p class="product-price product-price--offer">@if($product->has_price_spread)<small>From</small>@endif KES {{ number_format($product->from_price) }}</p>
+                                        <span class="product-saving">You save KES {{ number_format($product->offer_was - $product->from_price) }}</span>
                                     @elseif($product->from_price)
-                                        <p class="product-price">@if($product->has_price_spread)<small>From</small>@endif KES {{ number_format($product->from_price) }}</p>
+                                        <p class="product-price {{ $product->is_offer ? 'product-price--offer' : '' }}">@if($product->has_price_spread)<small>From</small>@endif KES {{ number_format($product->from_price) }}</p>
+                                        @if($product->is_offer)<span class="product-saving">Free accessories + fast charger</span>@endif
                                     @else
                                         <p class="product-price product-price--request">Price on request</p>
                                         <span class="payment-detail">Ask our team for today’s price</span>

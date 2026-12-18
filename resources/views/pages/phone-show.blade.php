@@ -18,6 +18,17 @@
     .detail-new { display: inline-flex; margin-left: .35rem; padding: .4rem .65rem; color: #0a0a0a; background: #fff; border: 1px solid #0a0a0a; border-radius: 999px; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
     .detail-title { margin: 1rem 0; color: #0a0a0a; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 800; line-height: 1.08; letter-spacing: -.05em; }
     .detail-price { margin-bottom: 1.5rem; color: #0a0a0a; font-family: 'Manrope', sans-serif; font-size: 1.75rem; font-weight: 800; }
+    .detail-offer { display: inline-flex; align-items: center; gap: .3rem; margin-left: .35rem; padding: .4rem .65rem; color: #fff; background: #c8102e; border-radius: 999px; font-size: .7rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    .detail-price--offer { margin-bottom: .35rem; color: #c8102e; }
+    .detail-was { margin: 0; color: #8a8a8a; font-size: 1.1rem; font-weight: 700; text-decoration: line-through; text-decoration-color: #c8102e; text-decoration-thickness: 2px; }
+    .detail-saving { display: inline-block; margin-bottom: 1.25rem; padding: .3rem .65rem; color: #fff; background: #0a0a0a; border-radius: 8px; font-size: .85rem; font-weight: 800; }
+    .detail-saving strong { color: #ffd166; }
+    .detail-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: 0 0 1.5rem; padding: .9rem 1rem; list-style: none; background: #fff1f2; border: 1px solid #f5b5bd; border-radius: 12px; }
+    .detail-perks li { display: flex; align-items: center; gap: .45rem; color: #262626; font-size: .82rem; font-weight: 700; }
+    .detail-perks i { color: #c8102e; font-size: 1.05rem; }
+    .detail-option del { display: block; color: #a3a3a3; font-weight: 600; }
+    .detail-option.active del { color: rgba(255,255,255,.45); }
+    @media (max-width: 575.98px) { .detail-perks { grid-template-columns: 1fr; } }
     .detail-options { margin: 0 0 1.5rem; }
     .detail-options__label { margin-bottom: .55rem; color: #7a7a7a; font-size: .68rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
     .detail-options__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .5rem; }
@@ -92,8 +103,26 @@
                     <div class="product-detail__content">
                         <span class="detail-brand">{{ $brand }}</span>
                         @if($phone->product->isNewArrival())<span class="detail-new">New · Available now</span>@endif
+                        @php
+                            $isOffer = \App\Support\ChristmasOffers::isOffer($phone);
+                            $offerWas = \App\Support\ChristmasOffers::was($phone);
+                        @endphp
+                        @if($isOffer)<span class="detail-offer"><i class="ri-gift-2-fill"></i> Christmas offer</span>@endif
                         <h1 class="detail-title">{{ $phone->name }}</h1>
-                        <p class="detail-price">{{ $phone->price > 0 ? 'KES ' . number_format($phone->price) : 'Price on request' }}</p>
+                        @if($offerWas)
+                            <p class="detail-was">Was KES {{ number_format($offerWas) }}</p>
+                            <p class="detail-price detail-price--offer">KES {{ number_format($phone->price) }}</p>
+                            <span class="detail-saving">You save <strong>KES {{ number_format($offerWas - $phone->price) }}</strong> this Christmas</span>
+                        @else
+                            <p class="detail-price {{ $isOffer ? 'detail-price--offer' : '' }}">{{ $phone->price > 0 ? 'KES ' . number_format($phone->price) : 'Price on request' }}</p>
+                        @endif
+                        @if($isOffer)
+                            <ul class="detail-perks" aria-label="Included with this Christmas offer">
+                                @foreach(\App\Support\ChristmasOffers::perks() as [$icon, $perk])
+                                    <li><i class="{{ $icon }}"></i>{{ $perk }}</li>
+                                @endforeach
+                            </ul>
+                        @endif
 
                         @if($options->count() > 1)
                             <div class="detail-options">
@@ -110,7 +139,7 @@
                                         @endphp
                                         <a href="{{ route('phones.show', $option) }}" class="detail-option {{ $option->is($phone) ? 'active' : '' }}" @if($option->is($phone)) aria-current="page" @endif>
                                             <strong>{{ $optionLabel }}</strong>
-                                            <span>{{ $option->price > 0 ? 'KES ' . number_format($option->price) : 'Price on request' }}</span>
+                                            <span>@if($optionWas = \App\Support\ChristmasOffers::was($option))<del>KES {{ number_format($optionWas) }}</del>@endif{{ $option->price > 0 ? 'KES ' . number_format($option->price) : 'Price on request' }}</span>
                                         </a>
                                     @endforeach
                                 </div>

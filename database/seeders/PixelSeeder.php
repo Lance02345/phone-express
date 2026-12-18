@@ -28,7 +28,7 @@ class PixelSeeder extends Seeder
             ["name" => "Google Pixel 8 Pro 5G 256GB", "price" => 55000, "image_path" => "Images/google/pixel8pro.jpg"],
             ["name" => "Google Pixel 9A 5G 128GB", "price" => 49000, "image_path" => "Images/google/pixel9a.png"],
             ["name" => "Google Pixel 9 Pro 5G 128GB", "price" => 64000, "image_path" => "Images/google/pixel9pro.png"],
-            ["name" => "Google Pixel 9 Pro 5G 256GB", "price" => 70000, "image_path" => "Images/google/pixel9pro.png"],
+            ["name" => "Google Pixel 9 Pro 5G 256GB", "price" => 68000, "image_path" => "Images/google/pixel9pro.png"], // FLAG: Christmas list says 70,000, higher than 68,000. Kept 68,000 until confirmed.
             ["name" => "Google Pixel 9 Pro 5G 512GB", "price" => 75000, "image_path" => "Images/google/pixel9pro.png"],
             ["name" => "Google Pixel 9 Pro XL 5G 256GB", "price" => 77000, "image_path" => "Images/google/pixel9pro.png"],
         ];
